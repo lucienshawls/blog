@@ -16,11 +16,11 @@ Powered by [Astro](https://astro.build/) and [Firefly](https://github.com/CuteLe
 pnpm install --frozen-lockfile
 ```
 
-You don't need to worry about version compatibility, as the required versions are specified in `package.json`.
+You don't need to worry about version compatibility, as the required versions are specified in [package.json](package.json).
 
 ### Local Clone (Dev Container)
 
-A `devcontainer.json` configuration is provided. Reopen the project in the Dev Container, and the development environment will be configured automatically.
+A [devcontainer.json](.devcontainer/devcontainer.json) configuration is provided. Reopen the project in the Dev Container, and the development environment will be configured automatically.
 
 ### Remote Setup (GitHub Codespaces)
 
@@ -30,7 +30,7 @@ Open this repository in [GitHub Codespaces](https://github.com/codespaces). Once
 
 ## 4. Run Development Server
 
-Start the development server with the following command, and it will be available at `http://localhost:4321`:
+Start the development server with the following command, and it will be available at [http://localhost:4321](http://localhost:4321):
 
 ```shell
 pnpm dev
@@ -56,12 +56,14 @@ Run:
 
 The script builds the Docker image if necessary, then uses it to build the blog website.
 
-_Note_: The script checks whether any of these files have changed since the last Docker image build:
+_Note 1_: You can change the `IMAGE_NAME` variable in [docker/build.sh](docker/build.sh) if you prefer a different image name.
 
-- `docker/Dockerfile`
-- `package.json`
-- `pnpm-lock.yaml`
-- `pnpm-workspace.yaml`
+_Note 2_: The script checks whether any of these files have changed since the last Docker image build:
+
+- [docker/Dockerfile](docker/Dockerfile)
+- [package.json](package.json)
+- [pnpm-lock.yaml](pnpm-lock.yaml)
+- [pnpm-workspace.yaml](pnpm-workspace.yaml)
 
 To force a rebuild of the Docker image, run:
 
