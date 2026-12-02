@@ -1,10 +1,23 @@
-name: Deploy Website
+name: Deploy Blog Website
 
 on:
   push:
     branches:
       - blog
+  pull_request:
+    branches:
+      - blog
+    types:
+      - opened
+      - synchronize
+      - reopened
   workflow_dispatch:
+    inputs:
+      deploy_to_production:
+        description: Deploy to production
+        required: true
+        default: false
+        type: boolean
 
 # Make sure only one deployment job runs at a time,
 # and don't cancel in-progress deployments.
@@ -14,7 +27,7 @@ concurrency:
 
 jobs:
   build:
-    name: Build Website
+    name: Build Blog Website
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -28,14 +41,30 @@ jobs:
           install: true
           require-lockfile: true
 
-      - name: Build site
-        run: pnpm run build
+      - name: Build blog website
+        run: pnpm build
 
       - name: Create .nojekyll file
         run: touch dist/.nojekyll
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
+          name: blog-website
           path: dist # Astro default output directory
           include-hidden-files: true # Keep .nojekyll (excluded by default since v4)
+
+  deploy:
+    name: Deploy Blog Website
+    runs-on: ubuntu-latest
+    needs: build
+    if: ${{ github.event.inputs.deploy_to_production == 'true' }}
+    steps:
+      - name: Download artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: blog-website
+          path: dist
+      - name: Check files
+        run: ls -la dist
+      # more steps...
