@@ -1,8 +1,18 @@
 #!/bin/bash
 set -euo pipefail
 
-IMAGE_NAME="personal-blog-builder"
+# ================== Customization Section ==================
+
+# Docker image name for local management
+IMAGE_NAME="blog-builder"
+
+# Custom build platform displayed on the blog website
+BUILD_PLATFORM="Docker"
+
+# Label key for build fingerprint
 FINGERPRINT_LABEL="blog.build-fingerprint"
+
+# ===========================================================
 
 PROJECT_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 
@@ -62,6 +72,7 @@ echo "Start building the blog website..."
 docker run --rm \
     --user "$HOST_UID:$HOST_GID" \
     -e HOME=/tmp \
+    -e FIREFLY_BUILD_PLATFORM="$BUILD_PLATFORM" \
     -v "$PROJECT_ROOT:/app" \
     -v /app/node_modules \
     "$IMAGE_NAME"
