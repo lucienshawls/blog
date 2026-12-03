@@ -17,7 +17,14 @@
   // Configure tool-specific properties.
   "customizations": {
     "vscode": {
-      "extensions": ["mkxml.vscode-filesize", "bradlc.vscode-tailwindcss"],
+      "extensions": [
+        "mkxml.vscode-filesize",
+        "yzhang.markdown-all-in-one",
+        "unifiedjs.vscode-mdx",
+        "esbenp.prettier-vscode",
+        "DavidAnson.vscode-markdownlint",
+        "bradlc.vscode-tailwindcss"
+      ],
       "settings": {
         // Color theme
         "workbench.colorTheme": "Dark Modern",
@@ -25,10 +32,13 @@
         // Editor formatting
         "editor.formatOnSave": true,
         "editor.defaultFormatter": "esbenp.prettier-vscode",
-        "eslint.format.enable": true,
+        "[markdown]": {
+          "editor.defaultFormatter": "DavidAnson.vscode-markdownlint"
+        },
 
         // Performance optimizations
         "search.exclude": {
+          "**/dist": true,
           "**/node_modules": true
         }
       }

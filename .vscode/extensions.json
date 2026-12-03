@@ -1,0 +1,10 @@
+{
+  "recommendations": [
+    "mkxml.vscode-filesize",
+    "yzhang.markdown-all-in-one",
+    "unifiedjs.vscode-mdx",
+    "esbenp.prettier-vscode",
+    "DavidAnson.vscode-markdownlint",
+    "bradlc.vscode-tailwindcss"
+  ]
+}

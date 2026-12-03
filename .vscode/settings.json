@@ -1,0 +1,14 @@
+{
+  // Editor formatting
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "[markdown]": {
+    "editor.defaultFormatter": "DavidAnson.vscode-markdownlint"
+  },
+
+  // Performance optimizations
+  "search.exclude": {
+    "**/dist": true,
+    "**/node_modules": true
+  }
+}

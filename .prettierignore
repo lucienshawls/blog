@@ -1,0 +1,18 @@
+# Ignore everything by default
+*
+
+# Project-owned configuration and scripts
+!.github/
+!.github/**
+
+!.devcontainer/
+!.devcontainer/**
+
+!.vscode/
+!.vscode/**
+
+!docker/
+!docker/**
+
+!.prettierrc
+!.markdownlint-cli2.*
