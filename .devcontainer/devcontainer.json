@@ -22,8 +22,7 @@
         "yzhang.markdown-all-in-one",
         "unifiedjs.vscode-mdx",
         "esbenp.prettier-vscode",
-        "DavidAnson.vscode-markdownlint",
-        "bradlc.vscode-tailwindcss"
+        "DavidAnson.vscode-markdownlint"
       ],
       "settings": {
         // Color theme
@@ -38,8 +37,10 @@
 
         // Performance optimizations
         "search.exclude": {
+          "**/.astro": true,
           "**/dist": true,
-          "**/node_modules": true
+          "**/node_modules": true,
+          "**/test-results": true
         }
       }
     }
