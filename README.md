@@ -4,6 +4,21 @@ Powered by [Astro](https://astro.build/) and [Firefly](https://github.com/CuteLe
 
 ## 1. Blog Configurations
 
+This repository is configured as **Evermore**, Lucien's personal blog, at [blog.hwpo.top](https://blog.hwpo.top). The site metadata, theme, favicon, logo, and enabled pages are configured in [siteConfig.ts](src/config/siteConfig.ts); the profile name, avatar, and social links are in [profileConfig.ts](src/config/profileConfig.ts).
+
+### Homepage and navigation
+
+- The homepage uses the banner wallpaper layout. Its title, rotating subtitles, and GitHub, email, and RSS links are set in [backgroundWallpaper.ts](src/config/backgroundWallpaper.ts).
+- The site uses custom light and dark logos and favicons. The source assets are in `public/assets/images/logo/` and `public/favicon/`.
+- The site language defaults to Simplified Chinese. Friends, guestbook, dynamic, and bookmark-navigation pages are enabled; projects, gallery, media-tracking pages, and sponsorship are disabled in [siteConfig.ts](src/config/siteConfig.ts).
+
+### Dynamic and comments
+
+- The dynamic page reads from the Memos instance at `https://memos.hwpo.top`, filtered to `users/lucienshawls`. These settings are in [dynamicConfig.ts](src/config/dynamicConfig.ts). The Memos instance must allow cross-origin requests from the blog.
+- Artalk is the active comment system, configured with `https://artalk.hwpo.top/` in [commentConfig.ts](src/config/commentConfig.ts). Comments are enabled for dynamic entries in [dynamicConfig.ts](src/config/dynamicConfig.ts).
+
+The music player and its navbar, sidebar, and floating-lyrics entry points are currently disabled in [musicConfig.ts](src/config/musicConfig.ts) and [sidebarConfig.ts](src/config/sidebarConfig.ts).
+
 ## 2. Start Writing
 
 ## 3. Set Up Environment
