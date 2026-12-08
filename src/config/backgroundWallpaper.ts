@@ -72,9 +72,9 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 			titleSize: "4.5rem",
 			// 主页横幅副标题
 			subtitle: [
-				"「开拓」阿基维利的追随者",
-				"A Follower of Akivili the Trailblaze",
 				'HWPO Means "Hard Work Pays Off"',
+				"愿你的旅途永远坦然，诡计永不败露",
+				"Tech Otakus Save the World",
 				"愿此行，终抵群星",
 			],
 			// 主页横幅副标题字体大小
@@ -157,7 +157,7 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 		position: "0% 20%",
 		// 文章横幅信息："description" 显示描述，"meta" 显示日期、字数和阅读时长
 		postInfo: {
-			mode: "description",
+			mode: "meta",
 		},
 		// 导航栏配置
 		navbar: {
