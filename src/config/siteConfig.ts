@@ -24,7 +24,7 @@ const pages = resolvePageToggles({
 	// 相册页面开关
 	gallery: false,
 	// 书签导航页面开关
-	booknav: true,
+	booknav: false,
 	// 哔哩哔哩追番页面开关
 	bilibili: false,
 	// 番组计划页面开关
@@ -48,7 +48,7 @@ export const siteConfig: SiteConfig = {
 	subtitle: "Hard Work Pays Off",
 
 	// 站点 URL
-	site_url: "https://blog.hwpo.top",
+	site_url: "https://www.hwpo.top",
 
 	// 站点描述
 	description:
